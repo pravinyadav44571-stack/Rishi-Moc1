@@ -1,10 +1,9 @@
-const CACHE_NAME = 'rishi-rani-tre4-v1';
+const CACHE_NAME = 'rishi-rani-tre4-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './1798396797309.png'
 ];
 
 self.addEventListener('install', (event) => {
