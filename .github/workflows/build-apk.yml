@@ -23,7 +23,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Build Android APK
+      - name: Build Android APK with Custom Icon
         run: |
           mkdir -p www
           cp index.html www/
@@ -35,6 +35,23 @@ jobs:
           npx cap init "Rishi Rani" "com.rishirani.mock" --web-dir www
           npx cap add android
           npx cap sync android
+          if [ -f 1798396797309.png ]; then
+            pip install --quiet pillow
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            python3 - << 'EOF'
+          import os
+          from PIL import Image
+          img = Image.open("1798396797309.png").convert("RGBA")
+          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          for d, s in sizes.items():
+              out = f"android/app/src/main/res/mipmap-{d}"
+              os.makedirs(out, exist_ok=True)
+              r = img.resize((s, s), Image.Resampling.LANCZOS)
+              r.save(f"{out}/ic_launcher.png")
+              r.save(f"{out}/ic_launcher_round.png")
+              r.save(f"{out}/ic_launcher_foreground.png")
+          EOF
+          fi
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
